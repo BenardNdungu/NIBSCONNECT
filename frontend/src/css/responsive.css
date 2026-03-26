@@ -1,0 +1,147 @@
+/* ========================================
+   NIBS Connect - Responsive Styles
+   Mobile-First Breakpoints
+======================================== */
+
+/* Large tablets and small desktops (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+    }
+    
+    .main-content {
+        margin-left: 240px;
+    }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .container {
+        padding: 0 0.75rem;
+    }
+    
+    /* Navigation */
+    .navbar-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background-color: var(--primary-color);
+        flex-direction: column;
+        padding: 1rem;
+        transition: left 0.3s ease;
+        gap: 0;
+    }
+    
+    .navbar-menu.show {
+        left: 0;
+    }
+    
+    .navbar-menu a {
+        padding: 1rem;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-toggle {
+        display: block;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+        left: -280px;
+        transition: left 0.3s ease;
+        z-index: 999;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem 0.75rem;
+    }
+    
+    /* Cards */
+    .card-body {
+        padding: 1rem;
+    }
+    
+    /* Posts */
+    .post {
+        padding: 1rem;
+    }
+    
+    /* Modal */
+    .modal-content {
+        width: 95%;
+    }
+    
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem;
+    }
+}
+
+/* Mobile phones (max-width: 480px) */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    
+    .btn {
+        padding: 0.625rem 1.25rem;
+    }
+    
+    .btn-sm {
+        padding: 0.375rem 0.75rem;
+    }
+    
+    .post-header {
+        gap: 0.75rem;
+    }
+    
+    .post-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .post-actions {
+        gap: 1rem;
+    }
+    
+    .navbar-menu {
+        width: 100%;
+        left: -100%;
+    }
+    
+    .navbar-menu.show {
+        left: 0;
+    }
+}
+
+/* Data saver mode for low bandwidth */
+@media (prefers-reduced-data: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .card:hover,
+    .btn:hover {
+        transform: none;
+    }
+}

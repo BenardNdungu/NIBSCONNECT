@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - NIBS Connect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .material-card {
+            transition: transform 0.2s;
+        }
+        .material-card:hover {
+            transform: translateY(-2px);
+        }
+        .rating-star {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #f59e0b;
+            transition: transform 0.2s;
+        }
+        .rating-star:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="navbar-brand">🎓 NIBS Connect</a>
+            <ul class="navbar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="clubs.html"><i class="fas fa-users"></i> Clubs</a></li>
+                <li><a href="events.html"><i class="fas fa-calendar"></i> Events</a></li>
+                <li><a href="materials.html" class="active"><i class="fas fa-book"></i> Materials</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-left: 0;">
+        <div class="container">
+            <!-- Header -->
+            <div class="d-flex justify-between align-center mb-4">
+                <div>
+                    <h1><i class="fas fa-book-open"></i> Study Materials</h1>
+                    <p class="text-secondary">Access notes, past papers, and learning resources</p>
+                </div>
+                <button class="btn btn-primary" onclick="openUploadModal()">
+                    <i class="fas fa-upload"></i> Upload Material
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-search"></i> Search
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="searchMaterials" 
+                                    class="form-control" 
+                                    placeholder="Search by title or description..."
+                                >
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-book"></i> Course Code
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="courseFilter" 
+                                    class="form-control" 
+                                    placeholder="e.g., IT101"
+                                >
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-filter"></i> Material Type
+                                </label>
+                                <select id="typeFilter" class="form-control">
+                                    <option value="">All Types</option>
+                                    <option value="notes">Notes</option>
+                                    <option value="past_paper">Past Papers</option>
+                                    <option value="assignment">Assignments</option>
+                                    <option value="slides">Slides</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materials List -->
+            <div id="materialsContainer">
+                <!-- Materials will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cloud-upload-alt"></i> Upload Study Material</h3>
+                <button class="modal-close" onclick="closeUploadModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="uploadMaterialForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input 
+                            type="text" 
+                            id="materialTitle" 
+                            class="form-control" 
+                            placeholder="e.g., Chapter 5 Notes - Data Structures"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Course Code</label>
+                        <input 
+                            type="text" 
+                            id="courseCode" 
+                            class="form-control" 
+                            placeholder="e.g., IT201"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Material Type</label>
+                        <select id="materialType" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="notes">Notes</option>
+                            <option value="past_paper">Past Paper</option>
+                            <option value="assignment">Assignment</option>
+                            <option value="slides">Slides</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea 
+                            id="materialDescription" 
+                            class="form-control" 
+                            rows="3"
+                            placeholder="Brief description of the material..."
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">File (Max 10MB)</label>
+                        <input 
+                            type="file" 
+                            id="materialFile" 
+                            class="form-control"
+                            accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png"
+                            required
+                        >
+                        <small id="fileInfo" style="display: none; margin-top: 0.5rem; color: var(--text-secondary);"></small>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Your upload will be reviewed before being published. You'll earn 10 credits once approved!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeUploadModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div class="modal" id="ratingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-star"></i> Rate This Material</h3>
+                <button class="modal-close" onclick="closeRatingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div style="display: inline-flex; gap: 0.5rem;">
+                        <i class="far fa-star rating-star"></i>
+                        <i class="far fa-star rating-star"></i>
+                        <i class="far fa-star rating-star"></i>
+                        <i class="far fa-star rating-star"></i>
+                        <i class="far fa-star rating-star"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Review (Optional)</label>
+                    <textarea 
+                        id="ratingReview" 
+                        class="form-control" 
+                        rows="3"
+                        placeholder="Share your thoughts about this material..."
+                    ></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeRatingModal()">
+                    Cancel
+                </button>
+                <button type="button" id="submitRating" class="btn btn-primary">
+                    Submit Rating
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/materials.js"></script>
+</body>
+</html>

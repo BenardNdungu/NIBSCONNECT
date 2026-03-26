@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubs - NIBS Connect</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .club-card {
+            transition: transform 0.2s;
+        }
+        .club-card:hover {
+            transform: translateY(-5px);
+        }
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .clubs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="navbar-brand">🎓 NIBS Connect</a>
+            <ul class="navbar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="clubs.html" class="active"><i class="fas fa-users"></i> Clubs</a></li>
+                <li><a href="events.html"><i class="fas fa-calendar"></i> Events</a></li>
+                <li><a href="materials.html"><i class="fas fa-book"></i> Materials</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-left: 0;">
+        <div class="container">
+            <!-- Header -->
+            <div class="d-flex justify-between align-center mb-4">
+                <div>
+                    <h1><i class="fas fa-users"></i> Student Clubs</h1>
+                    <p class="text-secondary">Discover and join clubs that match your interests</p>
+                </div>
+                <button class="btn btn-primary" onclick="openCreateClubModal()">
+                    <i class="fas fa-plus"></i> Create Club
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-search"></i> Search Clubs
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="searchClubs" 
+                                    class="form-control" 
+                                    placeholder="Search by name or description..."
+                                >
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-filter"></i> Category
+                                </label>
+                                <select id="categoryFilter" class="form-control">
+                                    <option value="">All Categories</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Arts">Arts & Culture</option>
+                                    <option value="Academic">Academic</option>
+                                    <option value="Social">Social</option>
+                                    <option value="Religious">Religious</option>
+                                    <option value="Business">Business</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clubs Grid -->
+            <div class="clubs-grid" id="clubsContainer">
+                <!-- Clubs will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Club Modal -->
+    <div class="modal" id="createClubModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Create New Club</h3>
+                <button class="modal-close" onclick="closeCreateClubModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createClubForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Club Name</label>
+                        <input 
+                            type="text" 
+                            id="clubName" 
+                            class="form-control" 
+                            placeholder="e.g., Tech Innovation Club"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="clubCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Arts">Arts & Culture</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Social">Social</option>
+                            <option value="Religious">Religious</option>
+                            <option value="Business">Business</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea 
+                            id="clubDescription" 
+                            class="form-control" 
+                            rows="4"
+                            placeholder="Describe what your club is about, activities, and goals..."
+                            required
+                        ></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateClubModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Club
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/clubs.js"></script>
+</body>
+</html>
